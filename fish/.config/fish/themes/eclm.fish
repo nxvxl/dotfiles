@@ -14,6 +14,7 @@ function fish_prompt
   set -l red (set_color -o red)
   set -l blue (set_color -o blue)
   set -l green (set_color -o green)
+  set -l magenta (set_color -o magenta)
   set -l normal (set_color normal)
 
   if test $last_status = 0
@@ -21,6 +22,20 @@ function fish_prompt
   else
       set status_indicator "$red✗ "
   end
+  # SSH indicator: show [ssh user@ip] when connected over SSH
+  set -l ssh_info
+  if set -q SSH_CONNECTION
+    set -l user $USER
+    if test -z "$user"
+      set user (id -un)
+    end
+    set -l host (string split ' ' -- $SSH_CONNECTION)[3]
+    if test -z "$host"
+      set host (prompt_hostname)
+    end
+    set ssh_info $magenta"[ssh $user@$host]"$normal" "
+  end
+
   set -l cwd $cyan(basename (prompt_pwd))
 
   if [ (_git_branch_name) ]
@@ -44,5 +59,5 @@ function fish_prompt
     echo The last command took (math "$CMD_DURATION/1000") seconds.
   end
 
-  echo -n -s $status_indicator $cwd $git_info $normal ' '
+  echo -n -s $status_indicator $ssh_info $cwd $git_info $normal ' '
 end
