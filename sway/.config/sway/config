@@ -150,6 +150,9 @@ input type:touchpad {
     bindsym $mod+Up focus up
     bindsym $mod+Right focus right
 
+    bindsym Mod1+Tab focus next
+    bindsym Mod1+Shift+Tab focus prev
+
     # Move the focused window with the same, but add Shift
     bindsym $mod+Shift+$left move left
     bindsym $mod+Shift+$down move down
