@@ -35,6 +35,21 @@ function fish_prompt
     end
     set ssh_info $magenta"[ssh $user@$host]"$normal" "
   end
+  # Toolbox indicator: show [toolbox name] inside a Toolbox container
+  # toolbox init-container creates /run/.toolbxenv (legacy: /run/.toolboxenv);
+  # podman writes the container name to /run/.containerenv as name="..."
+  set -l toolbox_info
+  if test -e /run/.toolbxenv; or test -e /run/.toolboxenv
+    set -l toolbox_name
+    if test -r /run/.containerenv
+      set toolbox_name (string match -r -- 'name="([^"]+)"' (cat /run/.containerenv 2>/dev/null))[2]
+    end
+    if test -n "$toolbox_name"
+      set toolbox_info $yellow"[toolbox $toolbox_name]"$normal" "
+    else
+      set toolbox_info $yellow"[toolbox]"$normal" "
+    end
+  end
 
   set -l cwd $cyan(basename (prompt_pwd))
 
@@ -59,5 +74,5 @@ function fish_prompt
     echo The last command took (math "$CMD_DURATION/1000") seconds.
   end
 
-  echo -n -s $status_indicator $ssh_info $cwd $git_info $normal ' '
+  echo -n -s $status_indicator $ssh_info $toolbox_info $cwd $git_info $normal ' '
 end
