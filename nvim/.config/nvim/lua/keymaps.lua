@@ -24,7 +24,6 @@ vmap('K', ":m '<-2<CR>gv=gv")
 
 -- greatest remap ever
 vmap('<leader>p', '"_dP')
-nmap('<leader>p', '"+p')
 nmap('<leader>p', '"+P')
 
 -- yank into system clipboard
@@ -35,9 +34,6 @@ nmap('<leader>Y', 'gg"+yG')
 -- delete lines without registers
 nmap('<leader>d', '"_d')
 vmap('<leader>d', '"_d')
-
--- yank from current cursor to the end of the line
-nmap('Y', 'y$')
 
 nmap('n', 'nzzzv')
 nmap('N', 'Nzzzv')
@@ -53,20 +49,12 @@ imap(';', ';<C-g>u')
 -- quickfix list navigation
 nmap('<C-S-j>', ':cnext<CR>')
 nmap('<C-S-k>', ':cprevious<CR>')
-nmap('[q', ':cprevious<CR>')
-nmap(']q', ':cnext<CR>')
 
 -- window navigations
 nmap('<C-h>', ':wincmd h<CR>')
 nmap('<C-j>', ':wincmd j<CR>')
 nmap('<C-k>', ':wincmd k<CR>')
 nmap('<C-l>', ':wincmd l<CR>')
-
--- window navigations from insert mode
-imap('<C-h>', '<ESC>:wincmd h<CR>')
-imap('<C-j>', '<ESC>:wincmd j<CR>')
-imap('<C-k>', '<ESC>:wincmd k<CR>')
-imap('<C-l>', '<ESC>:wincmd l<CR>')
 
 -- terminal mode window navigations
 tmap('<C-h>', '<C-\\><C-n>:wincmd h<CR>')

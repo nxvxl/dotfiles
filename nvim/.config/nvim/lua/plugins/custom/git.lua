@@ -1,5 +1,14 @@
 return {
-  { 'tpope/vim-fugitive', command = "G" },
+  {
+    'tpope/vim-fugitive',
+    cmd = {
+      'Git', 'G',
+      'Gcd', 'Glcd', 'Ggrep', 'Glgrep', 'Gclog', 'GcLog', 'Gllog', 'GlLog',
+      'Ge', 'Gedit', 'Gpedit', 'Gsplit', 'Gvsplit', 'Gtabedit', 'Gdrop',
+      'Gr', 'Gread', 'Gdiffsplit', 'Ghdiffsplit', 'Gvdiffsplit',
+      'Gw', 'Gwrite', 'Gwq', 'GRemove', 'GUnlink', 'GDelete', 'GMove', 'GRename',
+    },
+  },
   {
     'lewis6991/gitsigns.nvim',
     config = function()
@@ -14,14 +23,14 @@ return {
           changedelete = { text = '▎' },
           untracked = { text = '▋' },
         },
-        on_attach = function()
-          nmap('[c', ':Gitsigns prev_hunk<CR>')
-          nmap(']c', ':Gitsigns next_hunk<CR>')
-          nmap('<leader>gp', ':Gitsigns preview_hunk<CR>')
-          nmap('<leader>gr', ':Gitsigns reset_hunk<CR>')
-          nmap('<leader>gs', ':Gitsigns stage_hunk<CR>')
-          nmap('<leader>gu', ':Gitsigns undo_stage_hunk<CR>')
-          nmap('<leader>gbl', ':Gitsigns blame_line<CR>')
+        on_attach = function(bufnr)
+          nmap('[c', ':Gitsigns prev_hunk<CR>', { buf = bufnr })
+          nmap(']c', ':Gitsigns next_hunk<CR>', { buf = bufnr })
+          nmap('<leader>gp', ':Gitsigns preview_hunk<CR>', { buf = bufnr })
+          nmap('<leader>gr', ':Gitsigns reset_hunk<CR>', { buf = bufnr })
+          nmap('<leader>gs', ':Gitsigns stage_hunk<CR>', { buf = bufnr })
+          nmap('<leader>gu', ':Gitsigns undo_stage_hunk<CR>', { buf = bufnr })
+          nmap('<leader>gbl', ':Gitsigns blame_line<CR>', { buf = bufnr })
         end
       })
     end
