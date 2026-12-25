@@ -65,28 +65,6 @@ tmap('<C-l>', '<C-\\><C-n>:wincmd l<CR>')
 -- exit terminal mode
 tmap('<ESC><ESC>', '<C-\\><C-n>')
 
---[[
-nmap('bdo', function()
-  local bufs = vim.api.nvim_list_bufs()
-  local current_buf = vim.api.nvim_get_current_buf()
-  local deleted = 0
-
-  for _, buf in ipairs(bufs) do
-    local is_loaded = vim.api.nvim_buf_is_loaded(buf)
-    local is_valid = vim.api.nvim_buf_is_valid(buf)
-    if buf ~= current_buf and is_valid then
-      vim.api.nvim_buf_delete(buf, {})
-      deleted = deleted + 1
-    end
-  end
-
-  if deleted > 0 then
-      print("deleted buffers: " .. deleted)
-  end
-end)
---]]
---
-
 -- go to tab N
 for i=1,5 do
   nmap('<C-' .. i .. '>', '<CMD>tabn ' .. i .. '<CR>')

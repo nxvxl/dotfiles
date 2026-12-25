@@ -5,6 +5,7 @@ vim.opt.title = true
 vim.opt.laststatus = 3
 vim.opt.showmode = false
 vim.opt.background = "dark"
+vim.opt.winborder = "rounded"
 vim.opt.foldlevelstart = 20
 vim.opt.completeopt = { "menu" , "menuone" , "noselect" }
 vim.opt.listchars = { tab = "│ ", trail = "·", eol = "↲" }
@@ -17,9 +18,7 @@ vim.opt.splitright = true
 vim.opt.updatetime = 300
 
 vim.opt.mouse = "a"
--- vim.opt.clipboard = "unnamedplus"
 vim.opt.termguicolors = true
--- vim.opt.t_Co = "256"
 vim.opt.hlsearch = false
 
 vim.opt.shiftwidth = indent
@@ -28,7 +27,6 @@ vim.opt.softtabstop = indent
 vim.opt.expandtab = true
 vim.opt.smartindent = true
 vim.opt.pumheight = 15
--- vim.opt.guicursor = 'i:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor'
 
 -- window options
 vim.opt.number = true
